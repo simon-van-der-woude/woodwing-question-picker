@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>WoodWing Question Picker</title>
+<style>
+  body {
+    background:#0f172a; color:#e5e7eb; font-family:system-ui;
+    display:flex; justify-content:center; padding:2rem;
+  }
+  .app {
+    width: 1100px;
+    max-width: 100%;
+  }
+  h1 {
+    margin-top:0;
+    margin-bottom:1rem;
+  }
+  .grid {
+    display:grid;
+    grid-template-columns: repeat(10, 1fr);
+    grid-template-rows: repeat(2, 90px);
+    gap:0.75rem;
+    width:100%;
+    margin-bottom:2rem;
+  }
+  button {
+    font-size:1.4rem; font-weight:bold;
+    border:none; border-radius:0.7rem;
+    background:#111827; color:#e5e7eb; cursor:pointer;
+    transition:0.15s;
+  }
+  button:hover {
+    background:#1f2937;
+  }
+  button.active {
+    background:#f97316; color:#111827;
+  }
+  .card-wrapper {
+    width: 100%;
+    display: flex;
+    justify-content: flex-start;
+  }
+  .card {
+    background:#020617; padding:1.5rem; border-radius:1rem;
+    border:1px solid rgba(148,163,184,0.25);
+    max-width: 700px;
+  }
+  #label {
+    font-size:0.9rem; opacity:0.7; margin-bottom:0.5rem;
+  }
+  #text {
+    font-size:1.3rem; line-height:1.4;
+    display:inline-block;
+  }
+</style>
+</head>
+<body>
+
+<div class="app">
+  <h1>Pick a number...</h1>
+
+  <div class="grid" id="grid"></div>
+
+  <div class="card-wrapper">
+    <div class="card" id="card" style="visibility:hidden;">
+      <div id="label"></div>
+      <div id="text"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const questions = ["What is your role and what are you currently working on?", "What do you enjoy most about your work?", "What’s something people often misunderstand about your role?", "What's your 'nicest' f*ckup you had at WoodWing?", "What’s one thing you’d like to try in your role that you’ve never done before?", "What do your colleagues not (yet) know about you?", "What’s the best piece of advice someone has ever given you?", "What’s the worst advice someone has ever given you?", "What’s something you’ve accomplished that you’re super proud of?", "Who’s the smartest person you know in the office?", "What’s a skill you’d like to learn or improve?", "What’s your favorite thing about working here?", "What’s your go-to productivity hack?", "If you could only choose one word to describe your working style, what would it be?", "What’s your favorite way to unwind after a busy work week?", "What advice would you give yourself if you were starting your career again?", "If you could switch jobs with anyone in the company for a week, who would it be?", "Do you have any hidden talents outside of work you'd like to share?", "What's the most exciting thing about you that most people don't know?", "How much (and what) do you know about Studio?", "How much (and what) do you know about Assets?"];
+
+function shuffle(arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+const randomized = shuffle([...questions]);
+
+const grid = document.getElementById("grid");
+const card = document.getElementById("card");
+const label = document.getElementById("label");
+const text = document.getElementById("text");
+
+let active = null;
+
+randomized.slice(0,20).forEach((q, i) => {
+  const btn = document.createElement("button");
+  btn.textContent = i+1;
+  btn.onclick = () => {
+    if(active) active.classList.remove("active");
+    btn.classList.add("active");
+    active = btn;
+
+    label.textContent = "Question " + (i+1);
+    text.textContent = q;
+
+    card.style.visibility = "visible";
+  };
+  grid.appendChild(btn);
+});
+</script>
+
+</body>
+</html>
